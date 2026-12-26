@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>年兽下山·一年级乐考</title>
+<style>
+:root{
+  --red:#c4161c;
+  --deep:#7d080d;
+  --gold:#f7c948;
+  --gold2:#ffe9a8;
+  --cream:#fff7e6;
+  --ink:#3a1f12;
+  --green:#2e7d32;
+  --blue:#1b2a5b;
+}
+
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  height:100%;
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  margin:0;
+  padding:0;
+  min-height:100%;
+  width:100%;
+}
+
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:radial-gradient(circle at top,#1b2a5b 0,#0f1733 55%,#2b0a0a 100%);
+  color:var(--ink);
+  overflow-x:hidden;
+  overscroll-behavior:none;
+  -webkit-overflow-scrolling:touch;
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+}
+
+input,textarea{
+  -webkit-user-select:text;
+  user-select:text;
+}
+
+button{
+  font:inherit;
+  cursor:pointer;
+  -webkit-appearance:none;
+  appearance:none;
+  touch-action:manipulation;
+  white-space:nowrap;
+}
+
+/* ============ 屏幕容器：竖屏默认 ============ */
+.screen{
+  width:100%;
+  max-width:920px;
+  margin:0 auto;
+  padding:14px 18px 46px;
+  padding-top:calc(14px + env(safe-area-inset-top,0px));
+  padding-right:calc(18px + env(safe-area-inset-right,0px));
+  padding-bottom:calc(46px + env(safe-area-inset-bottom,0px));
+  padding-left:calc(18px + env(safe-area-inset-left,0px));
+  min-height:100vh;
+  min-height:var(--app-height,100vh);
+  min-height:100dvh;
+}
+
+/* ============ 顶栏 ============ */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.topbar .title{
+  color:#ffe9a8;
+  font-size:20px;
+  font-weight:900;
+  text-shadow:0 2px 8px #000;
+  text-align:center;
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* ============ 按钮 ============ */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border-radius:18px;
+  padding:13px 20px;
+  min-height:48px;
+  font-size:18px;
+  font-weight:800;
+  border:2px solid #ffd66b;
+  background:linear-gradient(#fff4cf,#ffd77a);
+  color:#5a1a06;
+  box-shadow:0 5px 0 #a86a12,0 8px 18px rgba(0,0,0,.22);
+  transition:transform .08s ease,filter .1s ease;
+}
+
+.btn:active{
+  transform:translateY(3px);
+  box-shadow:0 2px 0 #a86a12;
+}
+
+.btn.primary{
+  background:linear-gradient(#e23b2e,#a80f16);
+  color:#fff;
+  box-shadow:0 5px 0 #6d080c,0 8px 18px rgba(0,0,0,.25);
+}
+
+.btn.gold{
+  background:linear-gradient(#ffe58a,#e7a62d);
+  color:#5a1a06;
+  border-color:#fff2b8;
+}
+
+.btn.small{
+  padding:8px 14px;
+  min-height:40px;
+  font-size:15px;
+  border-radius:14px;
+}
+
+.btn:disabled{
+  opacity:.45;
+  filter:grayscale(.4);
+}
+
+/* ============ 卡片与网格 ============ */
+.card{
+  background:linear-gradient(180deg,#fffdf5,#fff0d0);
+  border:3px solid #e3a72f;
+  border-radius:26px;
+  padding:18px;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);
+}
+
+.grid{
+  display:grid;
+  gap:16px;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+}
+
+.hero{
+  padding:34px 16px 20px;
+  text-align:center;
+  color:#fff;
+}
+
+.big-title{
+  font-size:clamp(34px,6vw,72px);
+  line-height:1.1;
+  font-weight:900;
+  color:#ffd76a;
+  text-shadow:0 5px 0 #8c1a0a,0 10px 22px rgba(0,0,0,.45);
+  letter-spacing:4px;
+}
+
+.sub-title{
+  font-size:clamp(18px,2.4vw,28px);
+  color:#ffe9a8;
+  margin-top:12px;
+  font-weight:700;
+}
+
+.hero-line{
+  width:min(760px,92%);
+  height:4px;
+  margin:18px auto;
+  background:linear-gradient(90deg,transparent,#f7c948,transparent);
+}
+
+.module-card{
+  text-align:center;
+  min-height:230px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.module-icon{
+  font-size:58px;
+  line-height:1;
+}
+
+.card h2,.card h3{
+  margin:0 0 8px;
+}
+
+.muted{
+  color:#8a6a48;
+  font-size:14px;
+}
+
+.tag{
+  display:inline-block;
+  background:#f8e3a4;
+  color:#7d3a08;
+  border:1px solid #d5a13a;
+  border-radius:999px;
+  padding:3px 10px;
+  font-size:13px;
+  font-weight:800;
+}
+
+.progress{
+  height:18px;
+  background:#e9d7b2;
+  border-radius:999px;
+  overflow:hidden;
+  border:1px solid #d5a13a;
+}
+
+.progress>i{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#ffcf4a,#e23b2e);
+  border-radius:999px;
+}
+
+.medal-row{
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:14px 0;
+}
+
+.medal{
+  width:78px;
+  height:78px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  border:4px solid #b9a06a;
+  background:#e8dfc8;
+  color:#8d7a55;
+  box-shadow:inset 0 0 0 4px #fff6d8,0 6px 12px rgba(0,0,0,.2);
+}
+
+.medal.on{
+  background:radial-gradient(circle at 35% 30%,#fff3a8,#f7b523 60%,#c96b05);
+  border-color:#fff1a8;
+  color:#7d1b05;
+  animation:pop .4s ease;
+}
+
+@keyframes pop{
+  0%{transform:scale(.7)}
+  70%{transform:scale(1.12)}
+  100%{transform:scale(1)}
+}
+
+/* ============ 灯牌/门贴/篇目卡片 ============ */
+.tile{
+  background:linear-gradient(#d92520,#8e0d12);
+  color:#ffe7a1;
+  border:3px solid #ffd36b;
+  border-radius:26px;
+  padding:18px;
+  font-size:clamp(16px,1.8vw,20px);
+  font-weight:900;
+  text-align:center;
+  box-shadow:0 7px 0 #5f0609,0 12px 22px rgba(0,0,0,.25);
+  min-height:132px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  white-space:normal;
+}
+
+.tile:active{
+  transform:translateY(3px);
+  box-shadow:0 3px 0 #5f0609;
+}
+
+/* ============ 词语 ============ */
+.word-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:16px 0;
+}
+
+.word-card{
+  background:#fffdf6;
+  border:3px solid #e3a72f;
+  border-radius:20px;
+  padding:18px 8px;
+  min-height:88px;
+  font-size:clamp(20px,2.5vw,30px);
+  font-weight:900;
+  color:#7d1b05;
+  box-shadow:0 5px 0 #c78a22;
+  white-space:normal;
+}
+
+.word-card.read{
+  background:#dff5d8;
+  border-color:#48a34a;
+  box-shadow:0 5px 0 #2e7d32;
+}
+
+/* ============ 选项 ============ */
+.option-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin:16px 0;
+}
+
+.option{
+  background:#fffdf6;
+  border:3px solid #e3a72f;
+  border-radius:20px;
+  padding:18px 12px;
+  min-height:72px;
+  font-size:clamp(20px,2.2vw,26px);
+  font-weight:900;
+  color:#7d1b05;
+  box-shadow:0 5px 0 #c78a22;
+  white-space:normal;
+  word-break:break-word;
+  line-height:1.35;
+}
+
+.option:active{
+  transform:translateY(2px);
+}
+
+.option.correct{
+  background:#dff5d8;
+  border-color:#48a34a;
+  box-shadow:0 5px 0 #2e7d32;
+}
+
+.option.wrong{
+  background:#ffe0df;
+  border-color:#d33a33;
+  box-shadow:0 5px 0 #9c1b16;
+}
+
+/* ============ 题目内容 ============ */
+.objects{
+  font-size:clamp(34px,5vw,48px);
+  line-height:1.35;
+  letter-spacing:4px;
+  word-break:break-all;
+  background:#fff8e8;
+  border:2px dashed #d5a13a;
+  border-radius:18px;
+  padding:14px;
+  min-height:88px;
+  text-align:center;
+}
+
+.big{
+  font-size:clamp(40px,6vw,64px);
+  font-weight:900;
+  text-align:center;
+  color:#9e1616;
+  padding:8px 0;
+}
+
+.feedback{
+  margin-top:14px;
+  padding:14px;
+  border-radius:18px;
+  font-size:18px;
+  line-height:1.6;
+  background:#fff8e8;
+  border:2px solid #d5a13a;
+}
+
+.feedback.ok{
+  background:#e8f7e4;
+  border-color:#48a34a;
+}
+
+.feedback.no{
+  background:#ffe9e8;
+  border-color:#d33a33;
+}
+
+.row{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.read-box{
+  background:#fffdf5;
+  border:2px dashed #d5a13a;
+  border-radius:20px;
+  padding:18px;
+  font-size:clamp(20px,2.2vw,28px);
+  line-height:2;
+  color:#3a1f12;
+  white-space:normal;
+}
+
+.read-box.hidden-text{
+  color:transparent;
+  background:repeating-linear-gradient(45deg,#fff8e8,#fff8e8 10px,#f7eccf 10px,#f7eccf 20px);
+  user-select:none;
+}
+
+.bless{
+  font-size:clamp(20px,2.5vw,30px);
+  line-height:1.8;
+  text-align:center;
+  color:#7d1b05;
+  font-weight:800;
+}
+
+.small-note{
+  font-size:14px;
+  color:#8a6a48;
+  line-height:1.7;
+}
+
+audio{
+  max-width:100%;
+}
+
+/* =========================================================
+   竖屏布局
+   ========================================================= */
+@media (orientation:portrait){
+  .screen{
+    max-width:880px;
+  }
+
+  .hero{
+    padding:26px 10px 12px;
+  }
+
+  .big-title{
+    font-size:clamp(34px,7.2vw,58px);
+    letter-spacing:3px;
+  }
+
+  .grid.home-grid{
+    grid-template-columns:1fr;
+  }
+
+  .grid.lang-grid,
+  .grid.math-grid,
+  .grid.tile-grid,
+  .grid.task-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .word-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .option-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .module-card{
+    min-height:220px;
+  }
+
+  .tile{
+    min-height:132px;
+  }
+}
+
+/* =========================================================
+   横屏布局（iPad 横屏重点）
+   ========================================================= */
+@media (orientation:landscape){
+  .screen{
+    max-width:1360px;
+    padding:14px 32px 42px;
+    padding-top:calc(14px + env(safe-area-inset-top,0px));
+    padding-right:calc(32px + env(safe-area-inset-right,0px));
+    padding-bottom:calc(42px + env(safe-area-inset-bottom,0px));
+    padding-left:calc(32px + env(safe-area-inset-left,0px));
+  }
+
+  .topbar{
+    margin-bottom:10px;
+  }
+
+  .topbar .title{
+    font-size:20px;
+  }
+
+  .hero{
+    padding:18px 12px 8px;
+  }
+
+  .big-title{
+    font-size:clamp(40px,6.4vw,74px);
+    letter-spacing:6px;
+  }
+
+  .sub-title{
+    font-size:clamp(18px,2.2vw,26px);
+  }
+
+  .hero-line{
+    margin:12px auto;
+  }
+
+  .card{
+    padding:16px;
+  }
+
+  .grid.home-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .grid.lang-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .grid.math-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+
+  .grid.tile-grid,
+  .grid.task-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .word-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .option-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+
+  .module-card{
+    min-height:190px;
+  }
+
+  .tile{
+    min-height:112px;
+  }
+
+  .btn{
+    font-size:18px;
+    padding:12px 20px;
+  }
+
+  .big{
+    font-size:clamp(42px,6vw,66px);
+  }
+
+  .objects{
+    font-size:clamp(38px,5vw,48px);
+  }
+
+  .read-box{
+    font-size:clamp(20px,2.1vw,27px);
+    line-height:1.9;
+  }
+}
+
+/* =========================================================
+   手机小屏
+   ========================================================= */
+@media (max-width:640px){
+  .screen{
+    padding:10px 10px 30px;
+    padding-top:calc(10px + env(safe-area-inset-top,0px));
+    padding-right:calc(10px + env(safe-area-inset-right,0px));
+    padding-bottom:calc(30px + env(safe-area-inset-bottom,0px));
+    padding-left:calc(10px + env(safe-area-inset-left,0px));
+  }
+
+  .topbar .title{
+    font-size:15px;
+  }
+
+  .btn{
+    padding:10px 12px;
+    min-height:44px;
+    font-size:15px;
+  }
+
+  .btn.small{
+    padding:7px 10px;
+    min-height:36px;
+    font-size:13px;
+  }
+
+  .grid.home-grid,
+  .grid.lang-grid,
+  .grid.math-grid,
+  .grid.task-grid{
+    grid-template-columns:1fr;
+  }
+
+  .grid.tile-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .word-grid,
+  .option-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .module-icon{
+    font-size:48px;
+  }
+
+  .big-title{
+    font-size:34px;
+    letter-spacing:2px;
+  }
+
+  .hero{
+    padding:18px 6px 8px;
+  }
+
+  .medal{
+    width:64px;
+    height:64px;
+    font-size:26px;
+  }
+
+  .card{
+    padding:14px;
+  }
+
+  .option{
+    font-size:20px;
+    padding:12px 8px;
+    min-height:60px;
+  }
+
+  .word-card{
+    font-size:20px;
+    padding:12px 4px;
+    min-height:70px;
+  }
+
+  .tile{
+    min-height:100px;
+    padding:12px;
+    font-size:16px;
+  }
+
+  .tile > div:first-child{
+    font-size:36px !important;
+  }
+
+  .objects{
+    font-size:34px;
+    letter-spacing:2px;
+  }
+
+  .read-box{
+    font-size:20px;
+    line-height:1.9;
+    padding:14px;
+  }
+}
+
+/* =========================================================
+   手机横屏/低高度设备
+   ========================================================= */
+@media (orientation:landscape) and (max-height:600px){
+  .screen{
+    padding:8px 14px 20px;
+    padding-top:calc(8px + env(safe-area-inset-top,0px));
+    padding-right:calc(14px + env(safe-area-inset-right,0px));
+    padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));
+    padding-left:calc(14px + env(safe-area-inset-left,0px));
+  }
+
+  .topbar{
+    margin-bottom:6px;
+  }
+
+  .hero{
+    padding:8px 8px 4px;
+  }
+
+  .big-title{
+    font-size:32px;
+    letter-spacing:2px;
+  }
+
+  .sub-title{
+    font-size:15px;
+    margin-top:6px;
+  }
+
+  .hero-line{
+    display:none;
+  }
+
+  .card{
+    padding:10px;
+  }
+
+  .module-card{
+    min-height:140px;
+  }
+
+  .tile{
+    min-height:80px;
+  }
+
+  .btn{
+    padding:8px 12px;
+    min-height:40px;
+    font-size:15px;
+  }
+
+  .big{
+    font-size:36px;
+  }
+
+  .objects{
+    font-size:30px;
+  }
+
+  .option{
+    min-height:50px;
+    font-size:18px;
+    padding:10px 8px;
+  }
+
+  .grid.home-grid,
+  .grid.math-grid,
+  .grid.lang-grid,
+  .grid.tile-grid,
+  .grid.task-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .word-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .option-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =========================================================
+   年兽下山·一年级乐考
+   单文件应用：语文乐考 + 数学四关
+   iPad Safari 横竖屏兼容版
+   ========================================================= */
+const KEY = 'nian-shou-kao-v1';
+const app = document.getElementById('app');
+
+function defaultState(){
+  return {
+    lang:{1:false,2:false,3:false},
+    math:{1:false,2:false,3:false,4:false},
+    sound:true,
+    stars:0,
+    best:{},
+    math4Done:[]
+  };
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return defaultState();
+    const obj = JSON.parse(raw);
+    const base = defaultState();
+    return {
+      ...base,
+      ...obj,
+      lang:{...base.lang,...(obj.lang||{})},
+      math:{...base.math,...(obj.math||{})},
+      best:{...base.best,...(obj.best||{})},
+      math4Done:Array.isArray(obj.math4Done)?obj.math4Done:[]
+    };
+  }catch(e){
+    return defaultState();
+  }
+}
+
+let S = loadState();
+function save(){
+  try{
+    localStorage.setItem(KEY, JSON.stringify(S));
+  }catch(e){}
+}
+
+/* ---------- 视图状态 ---------- */
+let view = {screen:'home', param:null};
+let wordRead = new Set();
+let langSet = null;
+let langRead = null;
+let langRecite = null;
+let reciteHidden = false;
+
+let math = {
+  level:1,
+  questions:[],
+  index:0,
+  correct:0,
+  wrong:0,
+  answered:false,
+  selected:null,
+  feedback:'',
+  lastCorrect:false
+};
+
+let math4Index = 0;
+let show4Hint = false;
+
+let recMedia = null;
+let recChunks = [];
+let recUrl = null;
+let audioCtx = null;
+
+/* ---------- 视口高度兼容 ---------- */
+function syncViewportHeight(){
+  const h = (window.visualViewport && window.visualViewport.height)
+    ? window.visualViewport.height
+    : window.innerHeight;
+  document.documentElement.style.setProperty(
+    '--app-height',
+    Math.max(1, Math.round(h)) + 'px'
+  );
+}
+
+/* ---------- 工具 ---------- */
+function rnd(a,b){
+  return Math.floor(Math.random()*(b-a+1))+a;
+}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function optsNum(ans){
+  const set = new Set([String(ans)]);
+  let guard = 0;
+  while(set.size < 4 && guard < 80){
+    let v = ans + rnd(-3,3);
+    if(v < 0) v = 0;
+    set.add(String(v));
+    guard++;
+  }
+  return shuffle([...set]);
+}
+
+function visualObjects(n, emoji='🍎'){
+  if(n === 0){
+    return '<div class="objects"><span class="muted">一个也没有</span></div>';
+  }
+  return `<div class="objects">${emoji.repeat(n)}</div>`;
+}
+
+function topbar(title, back='home'){
+  return `<div class="topbar">
+    <button class="btn small" onclick="go('${back}')">← 返回</button>
+    <div class="title">${title}</div>
+    <button class="btn small" onclick="toggleSound()">${S.sound?'🔊':'🔇'}</button>
+  </div>`;
+}
+
+function go(screen, param=null){
+  view = {screen, param};
+  render();
+  window.scrollTo(0,0);
+}
+
+function toggleSound(){
+  S.sound = !S.sound;
+  if(!S.sound && window.speechSynthesis){
+    try{ speechSynthesis.cancel(); }catch(e){}
+  }
+  save();
+  render();
+}
+
+function playTone(freq=660, dur=.12, type='sine'){
+  if(!S.sound) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(.001, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.25, audioCtx.currentTime + .01);
+    g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + dur);
+    o.connect(g);
+    g.connect(audioCtx.destination);
+    o.start();
+    o.stop(audioCtx.currentTime + dur + .03);
+  }catch(e){}
+}
+
+function playDrum(){
+  if(!S.sound) return;
+  playTone(120,.18,'sine');
+  setTimeout(()=>playTone(80,.22,'triangle'),60);
+  setTimeout(()=>playTone(220,.10,'square'),120);
+}
+
+function speak(text){
+  if(!S.sound) return;
+  if(!('speechSynthesis' in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN';
+    u.rate = .88;
+    u.pitch = 1.08;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* =========================================================
+   语文数据
+   ========================================================= */
+const langWordSets = [
+  {id:1,label:'灯牌一',words:['树叶','江南','东北','男女','参加','青蛙']},
+  {id:2,label:'灯牌二',words:['正反','学校','升国旗','草原','门卫','尾巴']},
+  {id:3,label:'灯牌三',words:['积木','手足','好朋友','回答','拼音','白菜']},
+  {id:4,label:'灯牌四',words:['爸妈','马路','班级','姓名','字词','乌鸦']},
+  {id:5,label:'灯牌五',words:['西瓜','天地','上下','耳目','手足','日月']},
+  {id:6,label:'灯牌六',words:['句子','星期','读书','小桥','黑狗','长短']}
+];
+
+const langReads = [
+  {id:1,icon:'🖌️',title:'《影子》',text:'影子在前，影子在后，影子常常跟着我，就像一条小黑狗。影子在左，影子在右，影子常常陪着我，它是我的好朋友。'},
+  {id:2,icon:'🎒',title:'《小书包》',text:'橡皮、尺子、作业本，笔袋、铅笔、转笔刀。我的小书包，宝贝真不少。上课静悄悄，下课不乱跑。天天起得早，陪我去学校。'},
+  {id:3,icon:'🌞',title:'《日月明》',text:'日月明，田力男。小大尖，小土尘。二人从，三人众。双木林，三木森。一人不成众，独木不成林。众人一条心，黄土变成金。'},
+  {id:4,icon:'🐟',title:'《江南》',text:'江南可采莲，莲叶何田田。鱼戏莲叶间。鱼戏莲叶东，鱼戏莲叶西，鱼戏莲叶南，鱼戏莲叶北。'},
+  {id:5,icon:'🖼️',title:'《画》',text:'远看山有色，近听水无声。春去花还在，人来鸟不惊。'},
+  {id:6,icon:'🪶',title:'《比尾巴》',text:'谁的尾巴长？谁的尾巴短？谁的尾巴好像一把伞？猴子的尾巴长，兔子的尾巴短，松鼠的尾巴好像一把伞。'}
+];
+
+const langRecites = [
+  {id:1,title:'《咏鹅》',text:'鹅，鹅，鹅，曲项向天歌。白毛浮绿水，红掌拨清波。'},
+  {id:2,title:'《江南》',text:'江南可采莲，莲叶何田田。鱼戏莲叶间。鱼戏莲叶东，鱼戏莲叶西，鱼戏莲叶南，鱼戏莲叶北。'},
+  {id:3,title:'《画》',text:'远看山有色，近听水无声。春去花还在，人来鸟不惊。'},
+  {id:4,title:'《悯农（其二）》',text:'锄禾日当午，汗滴禾下土。谁知盘中餐，粒粒皆辛苦。'},
+  {id:5,title:'《古朗月行（节选）》',text:'小时不识月，呼作白玉盘。又疑瑶台镜，飞在青云端。'},
+  {id:6,title:'《风》',text:'解落三秋叶，能开二月花。过江千尺浪，入竹万竿斜。'},
+  {id:7,title:'《春节童谣》',text:'小孩小孩你别馋，过了腊八就是年。腊八粥，喝几天，哩哩啦啦二十三。二十三，糖瓜粘；二十四，扫房子；二十五，磨豆腐；二十六，去买肉；二十七，宰公鸡；二十八，把面发；二十九，蒸馒头；三十晚上熬一宿；初一初二满街走。'}
+];
+
+/* =========================================================
+   数学第四关任务
+   ========================================================= */
+const math4Tasks = [
+  {title:'讲凑十法',prompt:'9 + 5 怎么算？请说出你的计算过程。',visual:'<div class="big">9 + 5 = ?</div>',hint:'把5分成1和4，9+1=10，10+4=14。'},
+  {title:'讲分与合',prompt:'8可以分成3和几？请用小棒摆一摆，再说一说。',visual:'<div class="objects">|||||||| → 3根和？根</div>',hint:'8可以分成3和5。'},
+  {title:'说图意',prompt:'图中左边有4只小鸟，右边有3只小鸟。为什么用加法？',visual:'<div class="objects">🐦🐦🐦🐦 ｜ 🐦🐦🐦</div>',hint:'求一共有多少只，把两部分合起来，用加法：4+3=7。'},
+  {title:'认识算式',prompt:'在 6 + 4 = 10 中，谁是加数？谁是和？',visual:'<div class="big">6 + 4 = 10</div>',hint:'6和4是加数，10是和。'},
+  {title:'生活问题',prompt:'妈妈买了7个苹果，吃了2个，还剩几个？请说清楚为什么用减法。',visual:'<div class="objects">🍎🍎🍎🍎🍎🍎🍎</div>',hint:'从总数7里去掉2，用减法：7-2=5。'},
+  {title:'读书页数',prompt:'小明今天从第6页读到第12页，明天从第13页开始。今天读了几页？',visual:'<div class="objects">📖 第6页 → 第12页</div>',hint:'12-6+1=7页；明天从第13页开始。'}
+];
+
+/* =========================================================
+   数学题目生成
+   ========================================================= */
+function buildMath(level){
+  if(level === 1) return buildMath1();
+  if(level === 2) return buildMath2();
+  if(level === 3) return buildMath3();
+  return [];
+}
+
+function buildMath1(){
+  const qs = [];
+
+  const n = rnd(0,20);
+  qs.push({
+    prompt:'数一数，一共有几个？',
+    visual:visualObjects(n,'🍎'),
+    options:optsNum(n),
+    answer:String(n),
+    hint:'一个一个数，数到几就是几个。'
+  });
+
+  const a = rnd(0,20), b = rnd(0,20);
+  qs.push({
+    prompt:`比较大小：${a} 和 ${b}`,
+    visual:`<div class="big">${a} <span>○</span> ${b}</div>`,
+    options:['＞','＜','＝'],
+    answer:a>b?'＞':(a<b?'＜':'＝'),
+    hint:'开口朝大数，尖尖朝小数；一样大用等号。'
+  });
+
+  const x = rnd(1,4), y = rnd(1,5-x);
+  qs.push({
+    prompt:`${x} + ${y} = ?`,
+    visual:`<div class="big">${x} + ${y} = ?</div>`,
+    options:optsNum(x+y),
+    answer:String(x+y),
+    hint:'5以内的加法，可以数手指。'
+  });
+
+  const p = rnd(1,9);
+  qs.push({
+    prompt:`10可以分成 ${p} 和几？`,
+    visual:visualObjects(10,'🟡'),
+    options:optsNum(10-p),
+    answer:String(10-p),
+    hint:'凑十歌：一九一九好朋友，二八二八手拉手，三七三七真亲密，四六四六一起走，五五凑成一双手。'
+  });
+
+  const c = rnd(5,9);
+  const d = rnd(Math.max(2,11-c),9);
+  qs.push({
+    prompt:`${c} + ${d} = ?（用凑十法）`,
+    visual:`<div class="big">${c} + ${d} = ?</div>`,
+    options:optsNum(c+d),
+    answer:String(c+d),
+    hint:`把${d}分成${10-c}和${d-(10-c)}，${c}+${10-c}=10，10+${d-(10-c)}=${c+d}。`
+  });
+
+  const m = rnd(2,5), n2 = rnd(1,4), k = rnd(1,Math.min(4,m+n2));
+  qs.push({
+    prompt:`${m} + ${n2} - ${k} = ?`,
+    visual:`<div class="big">${m} + ${n2} - ${k} = ?</div>`,
+    options:optsNum(m+n2-k),
+    answer:String(m+n2-k),
+    hint:'连加、连减和加减混合，按从左到右的顺序计算。'
+  });
+
+  const comp = rnd(1,3);
+  if(comp === 1){
+    qs.push({
+      prompt:'10个一是（ ）个十。',
+      visual:'<div class="objects">|||||||||| → 一捆</div>',
+      options:['1','10','2','0'],
+      answer:'1',
+      hint:'10个一就是1个十。'
+    });
+  }else if(comp === 2){
+    qs.push({
+      prompt:'20由（ ）个十组成。',
+      visual:'<div class="objects">📦📦</div>',
+      options:['1','2','10','20'],
+      answer:'2',
+      hint:'20里面有2个十。'
+    });
+  }else{
+    qs.push({
+      prompt:'13里面有（ ）个十和（ ）个一。',
+      visual:'<div class="objects">1捆 + |||</div>',
+      options:['1个十和3个一','3个十和1个一','10个十和3个一'],
+      answer:'1个十和3个一',
+      hint:'十位上是1，个位上是3。'
+    });
+  }
+
+  qs.push({
+    prompt:'盘子里一个也没有，用哪个数表示？',
+    visual:visualObjects(0,'🍎'),
+    options:['0','1','2','10'],
+    answer:'0',
+    hint:'一个也没有，就用0表示。'
+  });
+
+  return shuffle(qs);
+}
+
+function buildMath2(){
+  const qs = [];
+
+  const n = rnd(6,10), a = rnd(1,n-1);
+  qs.push({
+    prompt:`${n}可以分成${a}和几？`,
+    visual:`<div class="objects">${'|'.repeat(n)}</div>`,
+    options:optsNum(n-a),
+    answer:String(n-a),
+    hint:'用小棒摆一摆，把总数分成两部分。'
+  });
+
+  const b = rnd(1,9);
+  qs.push({
+    prompt:`1捆（10根）和${b}根合起来是多少？`,
+    visual:`<div class="objects">1捆 + ${'|'.repeat(b)}</div>`,
+    options:optsNum(10+b),
+    answer:String(10+b),
+    hint:'1个十和几个一合起来就是十几。'
+  });
+
+  qs.push({
+    prompt:'把10根小棒捆成一捆，是（ ）个十。',
+    visual:'<div class="objects">|||||||||| → 1捆</div>',
+    options:['1','10','2','5'],
+    answer:'1',
+    hint:'10个一就是1个十。'
+  });
+
+  const solids = [
+    {e:'📦',n:'长方体'},
+    {e:'🧊',n:'正方体'},
+    {e:'🥫',n:'圆柱'},
+    {e:'⚽',n:'球'}
+  ];
+  const s = solids[rnd(0,3)];
+  qs.push({
+    prompt:'图中的物体是什么形状？',
+    visual:`<div class="objects" style="font-size:72px">${s.e}</div>`,
+    options:shuffle(solids.map(x=>x.n)),
+    answer:s.n,
+    hint:'长方体长长方方，正方体四四方方，圆柱上下一样粗，球圆滚滚。'
+  });
+
+  qs.push({
+    prompt:'4个正方体排成一排，从正面看能看到几个正方形？',
+    visual:'<div class="objects">🟦🟦🟦🟦</div>',
+    options:['2','3','4','5'],
+    answer:'4',
+    hint:'从正面看到4个正方形。'
+  });
+
+  qs.push({
+    prompt:'1个十和5个一组成的数是（ ）',
+    visual:'<div class="objects">1捆 + |||||</div>',
+    options:optsNum(15),
+    answer:'15',
+    hint:'1个十是10，再加5个一是15。'
+  });
+
+  qs.push({
+    prompt:'下面哪组数合起来是8？',
+    visual:'<div class="objects">8 = ? + ?</div>',
+    options:['3和5','4和5','2和7','1和8'],
+    answer:'3和5',
+    hint:'3和5合起来是8。'
+  });
+
+  qs.push({
+    prompt:'哪个立体图形能滚动？',
+    visual:'<div class="objects">📦  🧊  🥫  ⚽</div>',
+    options:['长方体','正方体','圆柱和球','只有正方体'],
+    answer:'圆柱和球',
+    hint:'圆柱和球的面是曲面，能滚动。'
+  });
+
+  return shuffle(qs);
+}
+
+function buildMath3(){
+  const qs = [];
+
+  const animals = ['🐰','🐻','🐼','🐯','🦊'];
+  const pos = rnd(1,5);
+  qs.push({
+    prompt:`从左边数，第${pos}个是谁？`,
+    visual:`<div class="objects">${animals.join(' ')}</div>`,
+    options:shuffle([...new Set(animals)]),
+    answer:animals[pos-1],
+    hint:'从左边开始数，数到第几个。'
+  });
+
+  const l = rnd(2,5), r = rnd(1,4);
+  qs.push({
+    prompt:`左边有${l}个，右边有${r}个，一共有几个？选正确算式。`,
+    visual:`<div class="objects">${'🍎'.repeat(l)} ｜ ${'🍎'.repeat(r)}</div>`,
+    options:[
+      `${l}+${r}=${l+r}`,
+      `${l}-${r}=${l-r}`,
+      `${l+r}-${r}=${l}`,
+      `${r}-${l}=${r-l}`
+    ],
+    answer:`${l}+${r}=${l+r}`,
+    hint:'求总数，把两部分合起来，用加法。'
+  });
+
+  const total = rnd(5,9), part = rnd(1,total-1);
+  qs.push({
+    prompt:`一共有${total}个，左边有${part}个，右边有几个？选正确算式。`,
+    visual:`<div class="objects">${'⭐'.repeat(total)}</div>`,
+    options:[
+      `${total}-${part}=${total-part}`,
+      `${total}+${part}=${total+part}`,
+      `${part}-${total}=${part-total}`,
+      `${total}-${total-part}=${part}`
+    ],
+    answer:`${total}-${part}=${total-part}`,
+    hint:'已知总数，求剩余，用减法。'
+  });
+
+  const front = rnd(2,5), back = rnd(2,5);
+  qs.push({
+    prompt:`小明前面有${front}人，后面有${back}人，一共有几人？`,
+    visual:'<div class="objects">👦 前面… 小明 后面…</div>',
+    options:optsNum(front+back+1),
+    answer:String(front+back+1),
+    hint:'前面人数 + 后面人数 + 小明自己 = 总人数。'
+  });
+
+  const start = rnd(2,6), end = start + rnd(3,6);
+  qs.push({
+    prompt:`从第${start}页读到第${end}页，一共读了几页？`,
+    visual:`<div class="objects">📖 第${start}页 → 第${end}页</div>`,
+    options:optsNum(end-start+1),
+    answer:String(end-start+1),
+    hint:'大数－小数＋1。'
+  });
+
+  const a = rnd(5,15), b = rnd(1,14);
+  qs.push({
+    prompt:`小红有${a}个贴纸，小明有${b}个，谁的多？`,
+    visual:`<div class="big">${a} ○ ${b}</div>`,
+    options:['小红','小明','一样多'],
+    answer:a>b?'小红':(a<b?'小明':'一样多'),
+    hint:'先比较两个数的大小。'
+  });
+
+  const s = ['📦','🧊','🥫','⚽'][rnd(0,3)];
+  const names = {'📦':'长方体','🧊':'正方体','🥫':'圆柱','⚽':'球'};
+  qs.push({
+    prompt:'认一认，它是什么立体图形？',
+    visual:`<div class="objects" style="font-size:72px">${s}</div>`,
+    options:['长方体','正方体','圆柱','球'],
+    answer:names[s],
+    hint:'看它的面：长长方方、四四方方、上下一样粗、圆滚滚。'
+  });
+
+  qs.push({
+    prompt:'“几个”表示数量，“第几”表示顺序。从左边数第3个，是（ ）。',
+    visual:'<div class="objects">🐰 🐻 🐼 🐯 🦊</div>',
+    options:['🐼','🐻','🐯','🦊'],
+    answer:'🐼',
+    hint:'从左边数：1🐰、2🐻、3🐼。'
+  });
+
+  return shuffle(qs);
+}
+
+/* =========================================================
+   渲染入口
+   ========================================================= */
+function render(){
+  switch(view.screen){
+    case 'home': return renderHome();
+    case 'langMap': return renderLangMap();
+    case 'lang1Select': return renderLang1Select();
+    case 'langWords': return renderLangWords();
+    case 'lang2Select': return renderLang2Select();
+    case 'langRead': return renderLangRead();
+    case 'lang3Select': return renderLang3Select();
+    case 'langRecite': return renderLangRecite();
+    case 'langEnd': return renderLangEnd();
+    case 'medal': return renderMedal(view.param);
+    case 'mathMap': return renderMathMap();
+    case 'mathPlay': return renderMathPlay();
+    case 'mathDone': return renderMathDone(view.param);
+    case 'math4': return renderMath4();
+    case 'math4Task': return renderMath4Task();
+    default: return renderHome();
+  }
+}
+
+/* =========================================================
+   首页
+   ========================================================= */
+function renderHome(){
+  const lc = Object.values(S.lang).filter(Boolean).length;
+  const mc = Object.values(S.math).filter(Boolean).length;
+  app.innerHTML = `
+    <div class="screen">
+      ${topbar('年兽下山 · 勇闯乐考','home')}
+      <div class="hero">
+        <div class="big-title">年兽下山</div>
+        <div class="sub-title">勇闯语文关 · 数学闯关</div>
+        <div class="hero-line"></div>
+        <p class="small-note" style="color:#ffe9a8">统编版一年级上册 · 期末无纸笔乐考</p>
+      </div>
+
+      <div class="grid home-grid" style="margin-top:12px">
+        <div class="card module-card">
+          <div>
+            <div class="module-icon">🏮</div>
+            <h2>语文乐考</h2>
+            <p class="muted">识字点灯 · 朗读贴红 · 背诵鸣鼓</p>
+          </div>
+          <div>
+            <span class="tag">勋章 ${lc}/3</span>
+            <div style="margin-top:12px">
+              <button class="btn primary" onclick="go('langMap')">进入语文乐考</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card module-card">
+          <div>
+            <div class="module-icon">🧮</div>
+            <h2>数学闯关</h2>
+            <p class="muted">我会算 · 我会摆 · 我会看 · 我会讲</p>
+          </div>
+          <div>
+            <span class="tag">勋章 ${mc}/4</span>
+            <div style="margin-top:12px">
+              <button class="btn primary" onclick="go('mathMap')">进入数学闯关</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3>🌟 星星：${S.stars}</h3>
+        <p class="small-note">
+          家长提示：多让孩子动手摆一摆、开口讲一讲，不要单纯刷题。重点关注数感、计算熟练度、审题和表达，书写规范也要坚持。多鼓励，帮助孩子轻松适应闯关活动。
+        </p>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   语文地图与三关
+   ========================================================= */
+function renderLangMap(){
+  const done = [1,2,3].filter(i=>S.lang[i]).length;
+  const card = (level, icon, title, desc) => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div class="module-icon">${icon}</div>
+        <span class="tag">${S.lang[level]?'✅ 已完成':'待闯关'}</span>
+      </div>
+      <h2>第${level}关 · ${title}</h2>
+      <p class="muted">${desc}</p>
+      <button class="btn ${S.lang[level]?'':'primary'}" onclick="startLang(${level})">
+        ${S.lang[level]?'再闯一次':'开始闯关'}
+      </button>
+    </div>
+  `;
+
+  app.innerHTML = `
+    <div class="screen">
+      ${topbar('守岁闯关地图 · 语文','home')}
+      <div class="card" style="text-align:center">
+        <h2>🏮 守岁队招募令</h2>
+        <p class="small-note">
+          快过年了！羊队长提灯一照，原来是年兽来看灯。跟着羊队长走完三站，就能点亮团圆灯。到最后一站，别忘了跟年兽说说话！
+        </p>
+        <div class="progress" style="margin-top:12px"><i style="width:${done/3*100}%"></i></div>
+        <p class="muted">已完成 ${done}/3 关</p>
+      </div>
+
+      <div class="grid lang-grid" style="margin-top:16px">
+        ${card(1,'🏮','识字点灯','选一张灯牌，按顺序拼读六个词语。')}
+        ${card(2,'🧧','朗读贴红','选一张红门贴，熟练、准确、有感情地朗读。')}
+        ${card(3,'🥁','背诵鸣鼓','选一篇背诵篇目，背完敲响大鼓。')}
+      </div>
+
+      <div class="card" style="margin-top:16px;text-align:center">
+        <h2>${done===3?'🎉 团圆灯可以点亮啦！':'🔒 团圆灯还等着你'}</h2>
+        <p class="muted">${done===3?'三枚勋章集齐，去跟年兽说祝福吧。':'完成三关，点亮团圆灯。'}</p>
+        <button class="btn gold" onclick="go('langEnd')" ${done===3?'':'disabled'}>查看团圆灯</button>
+      </div>
+    </div>
+  `;
+}
+
+function startLang(level){
+  if(level===1) go('lang1Select');
+  else if(level===2) go('lang2Select');
+  else if(level===3) go('lang3Select');
+  else go('langMap');
+}
+
+/* 第一关：识字点灯 */
+function renderLang1Select(){
+  app.innerHTML = `
+    <div class="screen">
+      ${topbar('第一关 · 识字点灯','langMap')}
+      <div class="card" style="text-align:center">
+        <h2>🏮 屋檐下的灯还没亮</h2>
+        <p>选一张灯牌，按从左到右、先上后下的顺序拼读六个词语。</p>
+      </div>
+      <div class="grid tile-grid" style="margin-top:16px">
+        ${langWordSets.map(s=>`
+          <button class="tile" onclick="openWordSet(${s.id})">
+            <div style="font-size:46px">🏮</div>
+            <div>${s.label}</div>
+            <div class="tag">6个词语</div>
+          </button>
+        `).join('')}
+      </div>
+      <div style="text-align:center;margin-top:16px">
+        <button class="btn" onclick="go('langMap')">回总地图</button>
+      </div>
+    </div>
+  `;
+}
+
+function openWordSet(id){
+  langSet = id;
+  wordRead = new Set();
+  go('langWords');
+}
+
+function renderLangWords(){
+  const set = langWordSets.find(s=>s.id===langSet);
+  if(!set){ go('lang1Select'); return; }
+  const allRead = wordRead.size >= set.words.length;
+
+  app.innerHTML = `
+    <div class="screen">
+      ${topbar('第一关 · 识字点灯','lang1Select')}
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <h2>${set.label}</h2>
+          <span class="tag">已读 ${wordRead.size}/6</span>
+        </div>
+        <p class="muted">按顺序读一读，点一下词语可以听读音。</p>
+        <div class="word-grid">
+          ${set.words.map((w,i)=>`
+            <button class="word-card ${wordRead.has(i)?'read':''}" onclick="readWord(${i})">
+              ${w}
+              <div style="font-size:14px;color:#8a6a48;margin-top:4px">${wordRead.has(i)?'✅ 已读':'点我读'}</div>
+            </button>
+          `).join('')}
+        </div>
+        <div style="text-align:center;margin-top:16px">
+          <button class="btn gold" onclick="completeLang(1,'识字点灯')" ${allRead?'':'disabled'}>
+            点亮灯笼，领取勋章
+          </button>
+          <button class="btn" onclick="go('lang1Select')">换一张灯牌</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function readWord(i){
+  const set = langWordSets.find(s=>s.id===langSet);
+  if(!set) return;
+  wordRead.add(i);
+  speak(set.words[i]);
+  render();
+}
+
+/* 第二关：朗读贴红 */
+function renderLang2Select(){
+  app.innerHTML = `
+    <div class="screen">
+      ${topbar('第二关 · 朗读贴红','langMap')}
+      <div class="card" style="text-align:center">
+        <h2>🧧 风把红门贴吹翻了</h2>
+        <p>选一张红门贴，熟练、准确、有感情地朗读抽取内容。无添字、漏字、错字，声音洪亮，节奏恰当。</p>
+      </div>
+      <div class="grid tile-grid" style="margin-top:16px">
+        ${langReads.map(r=>`
+          <button class="tile" onclick="openRead(${r.id})">
+            <div style="font-size:46px">${r.icon}</div>
+            <div>${r.title}</div>
+            <div class="tag">朗读材料</div>
+          </button>
+        `).join('')}
+      </div>
+      <div style="text-align:center;margin-top:16px">
+        <button class="btn" onclick="go('langMap')">回总地图</button>
+      </div>
+    </div>
+  `;
+}
+
+function openRead(id){
+  langRead = langReads.find(r=>r.id===id);
+  go('langRead');
+}
+
+function speakRead(){
+  if(langRead) speak(langRead.text);
+}
+
+function renderLangRead(){
+  if(!langRead){ go('lang2Select'); return; }
+
+  app.innerHTML = `
+    <div class="screen">
+      ${topbar('第二关 · 朗读贴红','lang2Select')}
+      <div class="card">
+        <h2 style="text-align:center">${langRead.icon} ${langRead.title}</h2>
+        <div class="read-box" style="margin-top:14px">${langRead.text}</div>
+        <div class="row" style="margin-top:16px;justify-content:center">
+          <button class="btn" onclick="speakRead()">🔊 听范读</button>
+          <button class="btn gold" onclick="completeLang(2,'朗读贴红')">我读完了，贴红</button>
+          <button class="btn" onclick="go('lang2Select')">换一份题</button>
+        </div>
+        <p class="small-note" style="text-align:center;margin-top:12px">
+          自评：声音洪亮 · 读音准确 · 不添字不漏字 · 节奏恰当
+        </p>
+      </div>
+    </div>
+  `;
+}
+
+/* 第三关：背诵鸣鼓 */
+function renderLang3Select(){
+  app.innerHTML = `
+    <div class="screen">
+      ${topbar('第三关 · 背诵鸣鼓','langMap')}
+      <div class="card" style="text-align:center">
+        <h2>🥁 选一篇背诵篇目</h2>
+        <p>先读一读，再试着背一背。背完敲响大鼓，领取勋章。</p>
+      </div>
+      <div class="grid tile-grid" style="margin-top:16px">
+        ${langRecites.map(r=>`
+          <button class="tile" onclick="openRecite(${r.id})">
+            <div style="font-size:46px">📜</div>
+            <div>${r.title}</div>
+            <div class="tag">背诵篇目</div>
+          </button>
+        `).join('')}
+      </div>
+      <div style="text-align:center;margin-top:16px">
+        <button class="btn" onclick="go('langMap')">回总地图</button>
+      </div>
+    </div>
+  `;
+}
+
+function openRecite(id){
+  langRecite = langRecites.find(r=>r.id===id);
+  reciteHidden = false;
+  go('langRecite');
+}
+
+function toggleRecite(){
+  reciteHidden = !reciteHidden;
+  render();
+}
+
+function renderLangRecite(){
+  if(!langRecite){ go('lang3Select'); return; }
+
+  app.innerHTML = `
+    <div class="screen">
+      ${topbar('第三关 · 背诵鸣鼓','lang3Select')}
+      <div class="card">
+        <h2 style="text-align:center">${langRecite.title}</h2>
+        <div class="read-box ${reciteHidden?'hidden-text':''}" style="margin-top:14px">${langRecite.text}</div>
+        <div class="row" style="margin-top:16px;justify-content:center">
+          <button class="btn" onclick="toggleRecite()">${reciteHidden?'👀 显示文字':'🙈 隐藏文字，开始背'}</button>
+          <button class="btn gold" onclick="completeLang(3,'背诵鸣鼓')">我背完了，鸣鼓</button>
+          <button class="btn" onclick="go('lang3Select')">换一篇</button>
+        </div>
+        <p class="small-note" style="text-align:center;margin-top:12px">
+          提示：可以先用“显示文字”读两遍，再隐藏文字试着背。
+        </p>
+      </div>
+    </div>
+  `;
+}
+
+/* 语文勋章 */
+function completeLang(level, title){
+  S.lang[level] = true;
+  save();
+
+  if(level === 3){
+    playDrum();
+  }else{
+    playTone(880,.12);
+    setTimeout(()=>playTone(1320,.18),120);
+  }
+
+  go('medal',{module:'lang',level,title});
+}
+
+function renderLangEnd(){
+  const done = [1,2,3].filter(i=>S.lang[i]).length;
+
+  app.innerHTML = `
+    <div class="screen">
+      ${topbar('团圆灯 · 跟年兽说祝福','langMap')}
+      <div class="card" style="text-align:center">
+        <div style="font-size:72px">${done===3?'🏮✨':'🏮'}</div>
+        <h2>${done===3?'团圆灯亮啦！':'还差一点点'}</h2>
+        <div class="medal-row">
+          <div class="medal ${S.lang[1]?'on':''}">🏮</div>
+          <div class="medal ${S.lang[2]?'on':''}">🧧</div>
+          <div class="medal ${S.lang[3]?'on':''}">🥁</div>
+        </div>
+        <div class="bless">
+          年兽，新年快乐！<br>
+          我们一起点亮团圆灯，<br>
+          愿你新的一年勇敢又快乐！
+        </div>
+        <div class="row" style="justify-content:center;margin-top:16px">
+          <button class="btn primary" onclick="speak('年兽，新年快乐！我们一起点亮团圆灯，愿你新的一年勇敢又快乐！')">🗣 说给年兽听</button>
+          <button class="btn" onclick="go('langMap')">回地图</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   勋章页
+   ========================================================= */
+function renderMedal(p){
+  const module = p?.module || 'lang';
+  const level = p?.level || 1;
+  const title = p?.title || '';
+  const isLang = module === 'lang';
+  const max = isLang ? 3 : 4;
+  const mapScreen = isLang ? 'langMap' : 'mathMap';
+  const nextAction = isLang ? 'startLang' : 'enterMath';
+
+  app.innerHTML = `
+    <div class="screen">
+      ${topbar('获得勋章','home')}
+      <div class="card" style="text-align:center;margin-top:10px">
+        <div class="medal on" style="margin:0 auto;width:104px;height:104px;font-size:46px">🏅</div>
+        <h2 style="margin-top:16px">${isLang?'语文':'数学'}第${level}关完成！</h2>
+        <p class="muted">${title || (isLang?'恭喜你点亮一盏灯':'恭喜你获得一枚勋章')}</p>
+        <div class="row" style="justify-content:center;margin-top:18px">
+          <button class="btn" onclick="go('${mapScreen}')">回地图</button>
+          ${level < max ? `<button class="btn gold" onclick="${nextAction}(${level+1})">下一关</button>` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   数学地图
+   ========================================================= */
+function renderMathMap(){
+  const done = [1,2,3,4].filter(i=>S.math[i]).length;
+
+  const card = (level, icon, title, desc) => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div class="module-icon">${icon}</div>
+        <span class="tag">${S.math[level]?'✅ 已完成':'待闯关'}</span>
+      </div>
+      <h2>第${level}关 · ${title}</h2>
+      <p class="muted">${desc}</p>
+      <button class="btn ${S.math[level]?'':'primary'}" onclick="enterMath(${level})">
+        ${S.math[level]?'再闯一次':'开始闯关'}
+      </button>
+    </div>
+  `;
+
+  app.innerHTML = `
+    <div class="screen">
+      ${topbar('数学闯关地图','home')}
+      <div class="card" style="text-align:center">
+        <h2>🧮 数学闯关 · 动手动口动脑</h2>
+        <p class="small-note">数学闯关以游戏化方式进行，重点考察孩子对本册知识的理解和运用。</p>
+        <div class="progress" style="margin-top:12px"><i style="width:${done/4*100}%"></i></div>
+        <p class="muted">已完成 ${done}/4 关 · 星星 ${S.stars}</p>
+      </div>
+
+      <div class="grid math-grid" style="margin-top:16px">
+        ${card(1,'🔢','我会算','数数、比大小、10的分与合、20以内进位加法、连加连减、数的组成。')}
+        ${card(2,'🪵','我会摆','小棒分与合、11—20各数组成、10个一是1个十、立体图形认识与拼摆。')}
+        ${card(3,'👀','我会看','几个和第几、一图四式、大括号和问号、排队问题、读书页数问题。')}
+        ${card(4,'🗣️','我会讲','讲凑十法、讲分与合、说图意、认识加数/和、生活问题表达，可录音回放。')}
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>👨‍👩‍👧 家长小贴士</h3>
+        <p class="small-note">
+          请家长多让孩子动手摆一摆、开口讲一讲，不要单纯刷题。重点关注数感、计算熟练度、审题和表达，书写规范也要坚持。多鼓励，帮助孩子轻松适应闯关活动。
+        </p>
+      </div>
+    </div>
+  `;
+}
+
+function enterMath(level){
+  if(level === 4) go('math4');
+  else startMath(level);
+}
+
+function startMath(level){
+  math = {
+    level,
+    questions: buildMath(level),
+    index: 0,
+    correct: 0,
+    wrong: 0,
+    answered: false,
+    selected: null,
+    feedback: '',
+    lastCorrect: false
+  };
+  go('mathPlay');
+}
+
+/* =========================================================
+   数学答题页（1—3关）
+   ========================================================= */
+function renderMathPlay(){
+  const q = math.questions[math.index];
+  if(!q){ finishMath(); return; }
+
+  const total = math.questions.length;
+  const pct = Math.round((math.index / total) * 100);
+
+  const opts = q.options.map((o,i)=>{
+    let cls = 'option';
+    if(math.answered){
+      if(String(o) === String(q.answer)) cls += ' correct';
+      else if(i === math.selected) cls += ' wrong';
+    }
+    return `<button class="${cls}" ${math.answered?'disabled':''} onclick="answerMath(${i})">${o}</button>`;
+  }).join('');
+
+  app.innerHTML = `
+    <div class="screen">
+      ${topbar(`第${math.level}关 · 我会${['算','摆','看'][math.level-1]}`,'mathMap')}
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <span class="tag">第 ${math.index+1}/${total} 题</span>
+          <span class="tag">✅ ${math.correct}　❌ ${math.wrong}</span>
+        </div>
+        <div class="progress" style="margin-top:10px"><i style="width:${pct}%"></i></div>
+        <h2 style="margin-top:18px;text-align:center">${q.prompt}</h2>
+        ${q.visual || ''}
+        <div class="option-grid">${opts}</div>
+        ${math.answered ? `
+          <div class="feedback ${math.lastCorrect?'ok':'no'}">${math.feedback}</div>
+          <div class="row" style="justify-content:center;margin-top:14px">
+            <button class="btn gold" onclick="nextMath()">${math.index===total-1?'完成本关':'下一题'}</button>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function answerMath(i){
+  if(math.answered) return;
+
+  const q = math.questions[math.index];
+  const ok = String(q.options[i]) === String(q.answer);
+
+  math.selected = i;
+  math.answered = true;
+  math.lastCorrect = ok;
+
+  if(ok){
+    math.correct++;
+    playTone(880,.12);
+    math.feedback = `✅ 答对啦！<br>${q.hint}`;
+  }else{
+    math.wrong++;
+    playTone(180,.2,'sawtooth');
+    math.feedback = `❌ 再想一想。正确答案是：<b>${q.answer}</b><br>${q.hint}`;
+  }
+
+  render();
+}
+
+function nextMath(){
+  if(math.index >= math.questions.length - 1){
+    finishMath();
+    return;
+  }
+  math.index++;
+  math.answered = false;
+  math.selected = null;
+  math.feedback = '';
+  math.lastCorrect = false;
+  render();
+}
+
+function finishMath(){
+  const level = math.level;
+  S.math[level] = true;
+  S.stars += math.correct;
+
+  const k = 'm' + level;
+  if(!S.best[k] || math.correct > S.best[k]) S.best[k] = math.correct;
+  save();
+
+  playTone(1046,.14);
+  setTimeout(()=>playTone(1318,.2),130);
+
+  go('mathDone',{
+    level,
+    correct:math.correct,
+    total:math.questions.length
+  });
+}
+
+/* =========================================================
+   数学完成页
+   ========================================================= */
+function renderMathDone(p){
+  const level = p?.level || 1;
+  const correct = p?.correct || 0;
+  const total = p?.total || 0;
+  const isLast = level >= 4;
+
+  app.innerHTML = `
+    <div class="screen">
+      ${topbar('数学闯关完成','mathMap')}
+      <div class="card" style="text-align:center">
+        <div class="medal on" style="margin:0 auto;width:104px;height:104px;font-size:46px">🏅</div>
+        <h2 style="margin-top:16px">第${level}关完成！</h2>
+        <p class="muted">答对 ${correct}/${total} 题</p>
+        <div class="row" style="justify-content:center;margin-top:18px">
+          <button class="btn" onclick="go('mathMap')">回数学地图</button>
+          ${!isLast ? `<button class="btn gold" onclick="enterMath(${level+1})">下一关</button>` : ''}
+          <button class="btn" onclick="retryMath(${level})">再玩一次</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function retryMath(level){
+  if(level === 4) go('math4');
+  else startMath(level);
+}
+
+/* =========================================================
+   数学第四关：我会讲
+   ========================================================= */
+function renderMath4(){
+  const done = new Set(S.math4Done || []);
+
+  const cards = math4Tasks.map((t,i)=>`
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <span class="tag">${done.has(i)?'✅ 已讲':'🎙 待讲'}</span>
+        <span class="muted">任务 ${i+1}</span>
+      </div>
+      <h3 style="margin-top:10px">${t.title}</h3>
+      <p class="muted">${t.prompt}</p>
+      <button class="btn ${done.has(i)?'':'primary'}" onclick="openMath4(${i})">
+        ${done.has(i)?'再讲一次':'去讲一讲'}
+      </button>
+    </div>
+  `).join('');
+
+  app.innerHTML = `
+    <div class="screen">
+      ${topbar('第四关 · 我会讲','mathMap')}
+      <div class="card" style="text-align:center">
+        <h2>🗣️ 小讲师闯关</h2>
+        <p class="small-note">先看题，再开口讲。可以按“开始录音”，讲完回放听一听。不录音也可以直接点“我讲完了”。</p>
+        <div class="progress" style="margin-top:12px"><i style="width:${done.size/math4Tasks.length*100}%"></i></div>
+        <p class="muted">已完成 ${done.size}/${math4Tasks.length} 个表达任务</p>
+      </div>
+
+      <div class="grid task-grid" style="margin-top:16px">${cards}</div>
+
+      <div style="text-align:center;margin-top:18px">
+        ${done.size >= math4Tasks.length ? `<button class="btn gold" onclick="finishMath4()">领取“我会讲”勋章</button>` : ''}
+        <button class="btn" onclick="go('mathMap')">回数学地图</button>
+      </div>
+    </div>
+  `;
+}
+
+function openMath4(i){
+  math4Index = i;
+  show4Hint = false;
+  if(recUrl){
+    URL.revokeObjectURL(recUrl);
+    recUrl = null;
+  }
+  go('math4Task');
+}
+
+function toggleMath4Hint(){
+  show4Hint = !show4Hint;
+  render();
+}
+
+function renderMath4Task(){
+  const t = math4Tasks[math4Index];
+  if(!t){ go('math4'); return; }
+
+  const done = (S.math4Done || []).includes(math4Index);
+  const audioSrc = recUrl ? `src="${recUrl}"` : '';
+
+  app.innerHTML = `
+    <div class="screen">
+      ${topbar('第四关 · 我会讲','math4')}
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <span class="tag">任务 ${math4Index+1}</span>
+          <span class="tag">${done?'✅ 已讲':'🎙 待讲'}</span>
+        </div>
+        <h2 style="margin-top:12px">${t.title}</h2>
+        <p style="font-size:20px;line-height:1.7">${t.prompt}</p>
+        ${t.visual || ''}
+        <div class="row" style="margin-top:12px">
+          <button class="btn small" onclick="toggleMath4Hint()">${show4Hint?'隐藏提示':'看提示'}</button>
+        </div>
+        ${show4Hint ? `<div class="feedback">${t.hint}</div>` : ''}
+
+        <div class="card" style="margin-top:16px;background:#fff8e8">
+          <h3>🎙 说一说</h3>
+          <div class="row">
+            <button class="btn" onclick="startRec()">开始录音</button>
+            <button class="btn" onclick="stopRec()">停止</button>
+          </div>
+          <p id="recStatus" class="muted" style="margin-top:10px">可以录音，也可以直接点击“我讲完了”。</p>
+          <audio id="recAudio" controls playsinline ${audioSrc}
+            style="${recUrl?'display:block':'display:none'};width:100%;margin-top:10px"></audio>
+        </div>
+
+        <div class="row" style="justify-content:center;margin-top:18px">
+          <button class="btn gold" onclick="completeMath4Task()">我讲完了</button>
+          <button class="btn" onclick="go('math4')">回任务列表</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function startRec(){
+  const st = document.getElementById('recStatus');
+  let stream = null;
+
+  try{
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
+      if(st) st.textContent = '此浏览器暂不支持录音，可直接点击“我讲完了”。';
+      return;
+    }
+
+    if(recMedia && recMedia.state !== 'inactive'){
+      if(st) st.textContent = '正在录音中…';
+      return;
+    }
+
+    stream = await navigator.mediaDevices.getUserMedia({audio:true});
+
+    const types = ['audio/mp4','audio/webm;codecs=opus','audio/webm'];
+    let mime = '';
+
+    if(typeof MediaRecorder.isTypeSupported === 'function'){
+      for(const t of types){
+        if(MediaRecorder.isTypeSupported(t)){
+          mime = t;
+          break;
+        }
+      }
+    }
+
+    const recorder = mime
+      ? new MediaRecorder(stream,{mimeType:mime})
+      : new MediaRecorder(stream);
+
+    recMedia = recorder;
+    recChunks = [];
+
+    recorder.ondataavailable = e => {
+      if(e.data && e.data.size) recChunks.push(e.data);
+    };
+
+    recorder.onstop = () => {
+      const type = recorder.mimeType || mime || 'audio/mp4';
+      const blob = new Blob(recChunks,{type});
+
+      if(recUrl) URL.revokeObjectURL(recUrl);
+      recUrl = URL.createObjectURL(blob);
+
+      const a = document.getElementById('recAudio');
+      if(a){
+        a.src = recUrl;
+        a.style.display = 'block';
+      }
+
+      const s2 = document.getElementById('recStatus');
+      if(s2) s2.textContent = '录音完成，可以回放听一听。';
+
+      try{
+        stream.getTracks().forEach(t=>t.stop());
+      }catch(e){}
+    };
+
+    recorder.start();
+
+    if(st) st.textContent = '正在录音… 请大声说出你的想法。';
+  }catch(e){
+    if(stream){
+      try{ stream.getTracks().forEach(t=>t.stop()); }catch(_){}
+    }
+    if(st) st.textContent = '没有拿到麦克风权限，可直接点击“我讲完了”。';
+  }
+}
+
+function stopRec(){
+  try{
+    if(recMedia && recMedia.state !== 'inactive'){
+      recMedia.stop();
+    }
+  }catch(e){}
+}
+
+function completeMath4Task(){
+  stopRec();
+
+  if(!S.math4Done.includes(math4Index)){
+    S.math4Done.push(math4Index);
+    save();
+  }
+
+  playTone(880,.12);
+  setTimeout(()=>playTone(1320,.18),120);
+
+  if(S.math4Done.length >= math4Tasks.length){
+    setTimeout(finishMath4,260);
+  }else{
+    go('math4');
+  }
+}
+
+function finishMath4(){
+  S.math[4] = true;
+  S.stars += (S.math4Done || []).length;
+  save();
+
+  go('mathDone',{
+    level:4,
+    correct:(S.math4Done || []).length,
+    total:math4Tasks.length
+  });
+}
+
+/* =========================================================
+   iPad 兼容事件与启动
+   ========================================================= */
+syncViewportHeight();
+
+window.addEventListener('resize', syncViewportHeight, {passive:true});
+
+window.addEventListener('orientationchange', () => {
+  setTimeout(syncViewportHeight, 300);
+});
+
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize', syncViewportHeight, {passive:true});
+}
+
+/* 禁止 iPad Safari 双指缩放 */
+document.addEventListener('gesturestart', e => {
+  e.preventDefault();
+}, {passive:false});
+
+/* 启动 */
+render();
+</script>
+</body>
+</html>
