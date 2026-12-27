@@ -433,14 +433,15 @@ button{
 }
 
 /* 拼音注音 */
-ruby{ display:inline-block; text-align:center; margin:0 1px; }
-ruby .hz{ display:block; }
-ruby rt{ display:block; font-size:.5em; line-height:1.15; color:#8a6a48; font-weight:700; }
+.rb{ display:inline-block; white-space:nowrap; margin:0 2px; }
+.rb ruby{ display:inline-block; text-align:center; margin:0; }
+ruby rt{ font-size:.5em; line-height:1.15; color:#8a6a48; font-weight:700; }
 .read-box.hidden-text ruby rt{ color:transparent; }
 .author{ text-align:center; font-size:clamp(13px,1.4vw,16px); color:#8a6a48; margin:6px 0 0; font-weight:700; }
 .w-hz{ font-size:clamp(20px,2.5vw,30px); font-weight:900; }
 .w-py{ font-size:clamp(13px,1.5vw,16px); color:#8a6a48; font-weight:700; margin-bottom:4px; }
-.punct{ white-space:nowrap; }
+.w-py.hidden-py{ color:transparent; }
+.punct{ white-space:nowrap; margin:0; }
 
 .bless{
   font-size:clamp(20px,2.5vw,30px);
@@ -842,6 +843,7 @@ let langSet = null;
 let langRead = null;
 let langRecite = null;
 let reciteHidden = false;
+let wordPyHidden = false;
 
 let math = {
   level:1,
@@ -1478,7 +1480,7 @@ function renderLangWords(){
         <div class="word-grid">
           ${set.words.map((wd,i)=>`
             <button class="word-card ${wordRead.has(i)?'read':''}" onclick="readWord(${i})">
-              <div class="w-py">${wd.p}</div>
+              <div class="w-py ${wordPyHidden?'hidden-py':''}">${wd.p}</div>
               <div class="w-hz">${wd.w}</div>
               <div style="font-size:14px;color:#8a6a48;margin-top:4px">${wordRead.has(i)?'✅ 已读':'点我读'}</div>
             </button>
@@ -1488,6 +1490,7 @@ function renderLangWords(){
           <button class="btn gold" onclick="completeLang(1,'识字点灯')" ${allRead?'':'disabled'}>
             点亮灯笼，领取勋章
           </button>
+          <button class="btn" onclick="toggleWordPy()">${wordPyHidden?'👀 显示拼音':'🙈 隐藏拼音'}</button>
           <button class="btn" onclick="go('lang1Select')">换一张灯牌</button>
         </div>
       </div>
@@ -1503,12 +1506,26 @@ function readWord(i){
   render();
 }
 
+function toggleWordPy(){
+  wordPyHidden = !wordPyHidden;
+  render();
+}
+
 /* 拼音注音：chars=[[汉字,拼音],...] */
 function renderRuby(chars){
-  return chars.map(([ch,py])=>{
-    if(!py) return `<span class="punct">${ch}</span>`;
-    return `<ruby><span class="hz">${ch}</span><rt>${py}</rt></ruby>`;
-  }).join('');
+  const out=[];
+  chars.forEach(([ch,py])=>{
+    if(!py){
+      if(out.length){
+        out[out.length-1] = out[out.length-1].replace('</span>',`<span class="punct">${ch}</span></span>`);
+      } else {
+        out.push(`<span class="punct">${ch}</span>`);
+      }
+    } else {
+      out.push(`<span class="rb"><ruby>${ch}<rt>${py}</rt></ruby></span>`);
+    }
+  });
+  return out.join('');
 }
 function authorLine(a){ return a?`<div class="author">${a}</div>`:''; }
 
